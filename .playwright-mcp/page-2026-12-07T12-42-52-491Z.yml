@@ -1,0 +1,58 @@
+- generic [ref=e365]:
+  - generic [ref=e366]:
+    - banner [ref=e367]:
+      - generic [ref=e368]:
+        - generic [ref=e369]:
+          - button "Open Menu" [ref=e370] [cursor=pointer]
+          - img "Open Menu" [ref=e371]
+        - generic [ref=e372]: Swag Labs
+        - button "Cart, 3 items" [ref=e375]:
+          - generic [ref=e376]: "3"
+      - generic [ref=e377]: Your Cart
+    - main [ref=e379]:
+      - generic [ref=e380]:
+        - generic [ref=e381]:
+          - generic [ref=e382]: QTY
+          - generic [ref=e383]: Description
+          - generic [ref=e384]:
+            - generic [ref=e385]: "1"
+            - generic [ref=e386]:
+              - button "View details for Sauce Labs Backpack" [ref=e387] [cursor=pointer]:
+                - generic [ref=e388]: Sauce Labs Backpack
+              - generic [ref=e389]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.
+              - generic [ref=e390]:
+                - generic [ref=e391]: $29.99
+                - button "Remove" [ref=e392] [cursor=pointer]
+          - generic [ref=e393]:
+            - generic [ref=e394]: "1"
+            - generic [ref=e395]:
+              - button "View details for Sauce Labs Onesie" [ref=e396] [cursor=pointer]:
+                - generic [ref=e397]: Sauce Labs Onesie
+              - generic [ref=e398]: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.
+              - generic [ref=e399]:
+                - generic [ref=e400]: $7.99
+                - button "Remove" [ref=e401] [cursor=pointer]
+          - generic [ref=e402]:
+            - generic [ref=e403]: "1"
+            - generic [ref=e404]:
+              - button "View details for Sauce Labs Bike Light" [ref=e405] [cursor=pointer]:
+                - generic [ref=e406]: Sauce Labs Bike Light
+              - generic [ref=e407]: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.
+              - generic [ref=e408]:
+                - generic [ref=e409]: $9.99
+                - button "Remove" [ref=e410] [cursor=pointer]
+        - generic [ref=e411]:
+          - button "Continue Shopping" [ref=e412] [cursor=pointer]
+          - button "Checkout" [ref=e413] [cursor=pointer]
+  - contentinfo [ref=e414]:
+    - list [ref=e415]:
+      - listitem [ref=e416]:
+        - link "X" [ref=e417] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e418]:
+        - link "Facebook" [ref=e419] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e420]:
+        - link "LinkedIn" [ref=e421] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e422]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy

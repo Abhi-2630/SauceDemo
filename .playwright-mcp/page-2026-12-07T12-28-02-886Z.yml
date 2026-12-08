@@ -1,0 +1,17 @@
+- generic [ref=e608]:
+  - generic [ref=e609]: Swag Labs
+  - main [ref=e610]:
+    - form "Login" [ref=e614]:
+      - textbox "Username" [ref=e616]
+      - textbox "Password" [ref=e620]
+      - alert [ref=e624]:
+        - button "Dismiss error" [ref=e625] [cursor=pointer]
+        - text: "Epic sadface: You can only access '/checkout-step-one.html' when you are logged in."
+      - button "Login" [ref=e628] [cursor=pointer]
+    - generic [ref=e630]:
+      - generic [ref=e631]:
+        - heading "Accepted usernames are:" [level=4] [ref=e632]
+        - text: standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user
+      - generic [ref=e633]:
+        - heading "Password for all users:" [level=4] [ref=e634]
+        - text: secret_sauce

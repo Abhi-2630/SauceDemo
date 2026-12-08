@@ -1,0 +1,49 @@
+- generic [ref=e738]:
+  - generic [ref=e739]:
+    - banner [ref=e740]:
+      - generic [ref=e741]:
+        - generic [ref=e742]:
+          - button "Open Menu" [ref=e743] [cursor=pointer]
+          - img "Open Menu" [ref=e744]
+        - generic [ref=e745]: Swag Labs
+        - button "Cart, 2 items" [ref=e748]:
+          - generic [ref=e749]: "2"
+      - generic [ref=e750]: Your Cart
+    - main [ref=e752]:
+      - generic [ref=e753]:
+        - generic [ref=e754]:
+          - generic [ref=e755]: QTY
+          - generic [ref=e756]: Description
+          - generic [ref=e757]:
+            - generic [ref=e758]: "1"
+            - generic [ref=e759]:
+              - button "View details for Sauce Labs Onesie" [ref=e760] [cursor=pointer]:
+                - generic [ref=e761]: Sauce Labs Onesie
+              - generic [ref=e762]: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.
+              - generic [ref=e763]:
+                - generic [ref=e764]: $7.99
+                - button "Remove" [ref=e765] [cursor=pointer]
+          - generic [ref=e766]:
+            - generic [ref=e767]: "1"
+            - generic [ref=e768]:
+              - button "View details for Sauce Labs Backpack" [ref=e769] [cursor=pointer]:
+                - generic [ref=e770]: Sauce Labs Backpack
+              - generic [ref=e771]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.
+              - generic [ref=e772]:
+                - generic [ref=e773]: $29.99
+                - button "Remove" [ref=e774] [cursor=pointer]
+        - generic [ref=e775]:
+          - button "Continue Shopping" [ref=e776] [cursor=pointer]
+          - button "Checkout" [ref=e777] [cursor=pointer]
+  - contentinfo [ref=e778]:
+    - list [ref=e779]:
+      - listitem [ref=e780]:
+        - link "X" [ref=e781] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e782]:
+        - link "Facebook" [ref=e783] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e784]:
+        - link "LinkedIn" [ref=e785] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e786]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy

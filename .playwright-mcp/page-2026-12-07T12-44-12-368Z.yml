@@ -1,0 +1,61 @@
+- generic [ref=e460]:
+  - generic [ref=e461]:
+    - banner [ref=e462]:
+      - generic [ref=e463]:
+        - generic [ref=e464]:
+          - button "Open Menu" [ref=e465] [cursor=pointer]
+          - img "Open Menu" [ref=e466]
+        - generic [ref=e467]: Swag Labs
+        - button "Cart, 3 items" [ref=e470]:
+          - generic [ref=e471]: "3"
+      - generic [ref=e472]: "Checkout: Overview"
+    - main [ref=e474]:
+      - generic [ref=e475]:
+        - generic [ref=e476]:
+          - generic [ref=e477]: QTY
+          - generic [ref=e478]: Description
+          - generic [ref=e479]:
+            - generic [ref=e480]: "1"
+            - generic [ref=e481]:
+              - button "View details for Sauce Labs Backpack" [ref=e482] [cursor=pointer]:
+                - generic [ref=e483]: Sauce Labs Backpack
+              - generic [ref=e484]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.
+              - generic [ref=e485]: $29.99
+          - generic [ref=e487]:
+            - generic [ref=e488]: "1"
+            - generic [ref=e489]:
+              - button "View details for Sauce Labs Onesie" [ref=e490] [cursor=pointer]:
+                - generic [ref=e491]: Sauce Labs Onesie
+              - generic [ref=e492]: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.
+              - generic [ref=e493]: $7.99
+          - generic [ref=e495]:
+            - generic [ref=e496]: "1"
+            - generic [ref=e497]:
+              - button "View details for Sauce Labs Bike Light" [ref=e498] [cursor=pointer]:
+                - generic [ref=e499]: Sauce Labs Bike Light
+              - generic [ref=e500]: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.
+              - generic [ref=e501]: $9.99
+        - generic [ref=e503]:
+          - generic [ref=e504]: "Payment Information:"
+          - generic [ref=e505]: "SauceCard #31337"
+          - generic [ref=e506]: "Shipping Information:"
+          - generic [ref=e507]: Free Pony Express Delivery!
+          - generic [ref=e508]: Price Total
+          - generic [ref=e509]: "Item total: $47.97"
+          - generic [ref=e510]: "Tax: $3.84"
+          - generic [ref=e511]: "Total: $51.81"
+          - generic [ref=e512]:
+            - button "Cancel" [ref=e513] [cursor=pointer]
+            - button "Finish" [ref=e514] [cursor=pointer]
+  - contentinfo [ref=e515]:
+    - list [ref=e516]:
+      - listitem [ref=e517]:
+        - link "X" [ref=e518] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e519]:
+        - link "Facebook" [ref=e520] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e521]:
+        - link "LinkedIn" [ref=e522] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e523]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy
