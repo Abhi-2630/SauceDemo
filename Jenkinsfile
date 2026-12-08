@@ -31,7 +31,7 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
+            archiveArtifacts artifacts: 'reports/html/**, reports/test-results/**',
                              allowEmptyArchive: true
         }
     }
