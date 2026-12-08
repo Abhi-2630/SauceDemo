@@ -1,18 +1,11 @@
 // spec: specs/cart-module-test-plan.md
-// seed: tests/login.spec.js
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage.js';
-import { InventoryPage } from './pages/InventoryPage.js';
-import { CartPage } from './pages/CartPage.js';
+// seed: tests/login/login.spec.js
+import { test, expect } from '../../fixtures/testFixture.js';
+import { addProductsToCart, signIn } from '../../utils/commonUtils.js';
 
-async function signInAndCreatePages(page) {
-  const loginPage = new LoginPage(page);
-  const inventoryPage = new InventoryPage(page);
-  const cartPage = new CartPage(page);
-
+async function signInAndCreatePages(loginPage, inventoryPage, cartPage, credentials) {
   // Sign in with the standard demo account before each cart scenario.
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
+  await signIn(loginPage, credentials);
   await expect(inventoryPage.productCards).toHaveCount(6);
 
   return { inventoryPage, cartPage };
@@ -22,8 +15,13 @@ test.describe('Cart page and item validation', () => {
   let inventoryPage;
   let cartPage;
 
-  test.beforeEach(async ({ page }) => {
-    ({ inventoryPage, cartPage } = await signInAndCreatePages(page));
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, cartPage: cartPageObject, users }) => {
+    ({ inventoryPage, cartPage } = await signInAndCreatePages(
+      loginPage,
+      pageObject,
+      cartPageObject,
+      users.valid,
+    ));
   });
 
   test('opens the cart page from the product catalog', async ({ page }) => {
@@ -62,21 +60,21 @@ test.describe('Cart page and item validation', () => {
     await expect(cartPage.cartBadge).toHaveText('1');
   });
 
-  test('displays multiple products with the correct details and quantities', async () => {
+  test('displays multiple products with the correct details and quantities', async ({ products }) => {
     // Add three distinct products and open the cart.
-    await inventoryPage.addProduct('sauce-labs-backpack');
-    await inventoryPage.addProduct('sauce-labs-onesie');
-    await inventoryPage.addProduct('sauce-labs-bike-light');
+    await addProductsToCart(inventoryPage, products.cartSamples.multiple);
     await cartPage.open();
+
+    const expectedProducts = products.cartSamples.multiple.map((productId) =>
+      products.catalog.find((product) => product.id === productId),
+    );
 
     // Verify each cart row, its price, quantity, and the total badge count.
     await expect(cartPage.cartItems).toHaveCount(3);
-    await expect(cartPage.cartProductNames).toHaveText([
-      'Sauce Labs Backpack',
-      'Sauce Labs Onesie',
-      'Sauce Labs Bike Light',
-    ]);
-    await expect(cartPage.cartProductPrices).toHaveText(['$29.99', '$7.99', '$9.99']);
+    await expect(cartPage.cartProductNames).toHaveText(expectedProducts.map((product) => product.name));
+    await expect(cartPage.cartProductPrices).toHaveText(
+      expectedProducts.map((product) => `$${product.price.toFixed(2)}`),
+    );
     await expect(cartPage.cartQuantities).toHaveText(['1', '1', '1']);
     await expect(cartPage.cartBadge).toHaveText('3');
   });
@@ -86,8 +84,13 @@ test.describe('Cart actions and navigation', () => {
   let inventoryPage;
   let cartPage;
 
-  test.beforeEach(async ({ page }) => {
-    ({ inventoryPage, cartPage } = await signInAndCreatePages(page));
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, cartPage: cartPageObject, users }) => {
+    ({ inventoryPage, cartPage } = await signInAndCreatePages(
+      loginPage,
+      pageObject,
+      cartPageObject,
+      users.valid,
+    ));
   });
 
   test('removes a product from the cart without affecting remaining items', async () => {

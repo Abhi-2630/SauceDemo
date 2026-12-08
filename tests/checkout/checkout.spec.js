@@ -1,26 +1,24 @@
 // spec: specs/checkout-module-test-plan.md
-// seed: tests/login.spec.js
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage.js';
-import { InventoryPage } from './pages/InventoryPage.js';
-import { CartPage } from './pages/CartPage.js';
-import { CheckoutPage } from './pages/CheckoutPage.js';
+// seed: tests/login/login.spec.js
+import { test, expect } from '../../fixtures/testFixture.js';
+import { addProductsToCart, signIn } from '../../utils/commonUtils.js';
 
-async function signInAndOpenCheckout(page) {
-  const loginPage = new LoginPage(page);
-  const inventoryPage = new InventoryPage(page);
-  const cartPage = new CartPage(page);
-  const checkoutPage = new CheckoutPage(page);
-
+async function signInAndOpenCheckout({
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutPage,
+  credentials,
+  productIds,
+}) {
   // Log in with the standard demo account for an independent checkout scenario.
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
+  await signIn(loginPage, credentials);
   await expect(inventoryPage.productCards).toHaveCount(6);
 
   // Add a known product and open checkout from the cart.
-  await inventoryPage.addProduct('sauce-labs-backpack');
+  await addProductsToCart(inventoryPage, productIds);
   await cartPage.open();
-  await expect(cartPage.cartItems).toHaveCount(1);
+  await expect(cartPage.cartItems).toHaveCount(productIds.length);
   await cartPage.checkoutButton.click();
 
   return { inventoryPage, cartPage, checkoutPage };
@@ -31,8 +29,22 @@ test.describe('Checkout Information and Validation', () => {
   let cartPage;
   let checkoutPage;
 
-  test.beforeEach(async ({ page }) => {
-    ({ inventoryPage, cartPage, checkoutPage } = await signInAndOpenCheckout(page));
+  test.beforeEach(async ({
+    loginPage,
+    inventoryPage: pageObject,
+    cartPage: cartPageObject,
+    checkoutPage: checkoutPageObject,
+    users,
+    products,
+  }) => {
+    ({ inventoryPage, cartPage, checkoutPage } = await signInAndOpenCheckout({
+      loginPage,
+      inventoryPage: pageObject,
+      cartPage: cartPageObject,
+      checkoutPage: checkoutPageObject,
+      credentials: users.valid,
+      productIds: products.cartSamples.single,
+    }));
   });
 
   test('displays the checkout information form and actions', async ({ page }) => {
@@ -117,8 +129,22 @@ test.describe('Checkout Overview, Totals, Completion, and Cancel', () => {
   let cartPage;
   let checkoutPage;
 
-  test.beforeEach(async ({ page }) => {
-    ({ inventoryPage, cartPage, checkoutPage } = await signInAndOpenCheckout(page));
+  test.beforeEach(async ({
+    loginPage,
+    inventoryPage: pageObject,
+    cartPage: cartPageObject,
+    checkoutPage: checkoutPageObject,
+    users,
+    products,
+  }) => {
+    ({ inventoryPage, cartPage, checkoutPage } = await signInAndOpenCheckout({
+      loginPage,
+      inventoryPage: pageObject,
+      cartPage: cartPageObject,
+      checkoutPage: checkoutPageObject,
+      credentials: users.valid,
+      productIds: products.cartSamples.single,
+    }));
   });
 
   test('verifies overview product details and price calculations', async ({ page }) => {

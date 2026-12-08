@@ -1,24 +1,18 @@
 // spec: specs/product-module-test-plan.md
-// seed: tests/login.spec.js
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage.js';
-import { InventoryPage } from './pages/InventoryPage.js';
+// seed: tests/login/login.spec.js
+import { test, expect } from '../../fixtures/testFixture.js';
+import { signIn } from '../../utils/commonUtils.js';
 
-async function signInToInventory(page) {
-  const loginPage = new LoginPage(page);
-
-  // Open the login page and authenticate with the standard demo account.
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
-
-  return new InventoryPage(page);
+async function signInToInventory(loginPage, inventoryPage, credentials) {
+  await signIn(loginPage, credentials);
+  return inventoryPage;
 }
 
 test.describe('Product listing and product data', () => {
   let inventoryPage;
 
-  test.beforeEach(async ({ page }) => {
-    inventoryPage = await signInToInventory(page);
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, users }) => {
+    inventoryPage = await signInToInventory(loginPage, pageObject, users.valid);
   });
 
   test('displays all products in the default alphabetical order', async () => {
@@ -35,32 +29,22 @@ test.describe('Product listing and product data', () => {
     await expect(inventoryPage.addToCartButtons).toHaveCount(6);
   });
 
-  test('validates every product name and price', async () => {
+  test('validates every product name and price', async ({ products }) => {
     // Compare the displayed names and prices against the expected catalog data.
-    await expect(inventoryPage.productNames).toHaveText([
-      'Sauce Labs Backpack',
-      'Sauce Labs Bike Light',
-      'Sauce Labs Bolt T-Shirt',
-      'Sauce Labs Fleece Jacket',
-      'Sauce Labs Onesie',
-      'Test.allTheThings() T-Shirt (Red)',
-    ]);
-    await expect(inventoryPage.productPrices).toHaveText([
-      '$29.99',
-      '$9.99',
-      '$15.99',
-      '$49.99',
-      '$7.99',
-      '$15.99',
-    ]);
+    await expect(inventoryPage.productNames).toHaveText(
+      products.catalog.map((product) => product.name),
+    );
+    await expect(inventoryPage.productPrices).toHaveText(
+      products.catalog.map((product) => `$${product.price.toFixed(2)}`),
+    );
   });
 });
 
 test.describe('Product sorting', () => {
   let inventoryPage;
 
-  test.beforeEach(async ({ page }) => {
-    inventoryPage = await signInToInventory(page);
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, users }) => {
+    inventoryPage = await signInToInventory(loginPage, pageObject, users.valid);
   });
 
   test('sorts products by price from low to high', async () => {
@@ -90,8 +74,8 @@ test.describe('Product sorting', () => {
 test.describe('Add to cart, remove from cart, and badge count', () => {
   let inventoryPage;
 
-  test.beforeEach(async ({ page }) => {
-    inventoryPage = await signInToInventory(page);
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, users }) => {
+    inventoryPage = await signInToInventory(loginPage, pageObject, users.valid);
   });
 
   test('adds a product to the cart', async () => {

@@ -1,19 +1,15 @@
 // spec: specs/product-module-test-plan.md
-// seed: tests/login.spec.js
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage.js';
-import { InventoryPage } from './pages/InventoryPage.js';
+// seed: tests/login/login.spec.js
+import { test, expect } from '../../fixtures/testFixture.js';
+import { signIn } from '../../utils/commonUtils.js';
 
 test.describe('Add to cart, remove from cart, and badge count', () => {
   let inventoryPage;
 
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, users }) => {
+    inventoryPage = pageObject;
     // 1. Sign in with the standard demo account and verify an empty cart.
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await signIn(loginPage, users.valid);
     await expect(inventoryPage.productCards).toHaveCount(6);
     await expect(inventoryPage.cartBadge).toHaveCount(0);
   });

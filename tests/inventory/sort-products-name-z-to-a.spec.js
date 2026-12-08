@@ -1,19 +1,15 @@
 // spec: specs/product-module-test-plan.md
-// seed: tests/login.spec.js
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage.js';
-import { InventoryPage } from './pages/InventoryPage.js';
+// seed: tests/login/login.spec.js
+import { test, expect } from '../../fixtures/testFixture.js';
+import { signIn } from '../../utils/commonUtils.js';
 
 test.describe('Product sorting', () => {
   let inventoryPage;
 
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-
+  test.beforeEach(async ({ loginPage, inventoryPage: pageObject, users }) => {
+    inventoryPage = pageObject;
     // 1. Open SauceDemo and sign in with the standard demo account.
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await signIn(loginPage, users.valid);
 
     // 2. Verify the product inventory is displayed.
     await expect(inventoryPage.productCards).toHaveCount(6);
